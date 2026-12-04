@@ -12,6 +12,7 @@
 	attunement_school = ASPECT_NAME_HYDROMANCY
 
 	projectile_type = /obj/projectile/magic/bubble
+	projectile_type_arc = /obj/projectile/magic/bubble/arced
 	cast_range = SPELL_RANGE_PROJECTILE
 	point_cost = 3
 
@@ -41,6 +42,8 @@
 	var/flurry_spread = 10
 
 /datum/action/cooldown/spell/projectile/aqueous_barrage/fire_projectile(atom/target)
+	if(arc_mode)
+		return ..()
 	INVOKE_ASYNC(src, PROC_REF(fire_stream), target)
 	return TRUE
 
@@ -69,6 +72,10 @@
 	woundclass = BCLASS_BLUNT
 	speed = MAGE_PROJ_MEDIUM
 	hitsound = 'sound/foley/water_land2.ogg'
+
+/obj/projectile/magic/bubble/arced
+	damage = SPELL_DMG(40)
+	arcshot = TRUE
 
 /obj/projectile/magic/bubble/on_hit(atom/target, blocked)
 	..()

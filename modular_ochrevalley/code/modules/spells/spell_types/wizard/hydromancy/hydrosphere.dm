@@ -30,7 +30,7 @@
 	var/waterfall_delay = 1.5 SECONDS
 	modes = list(
 		list("name" = "Hydrosphere", "tag" = "BALL", "invocation" = "Sphaera Aqua!"),
-		list("name" = "Waterfall", "tag" = "FALL", "ground" = TRUE, "invocation" = "Cataracta!"),
+		list("name" = "Depth Charge", "tag" = "CHRG", "ground" = TRUE, "invocation" = "Cataracta!"),
 	)
 
 /datum/action/cooldown/spell/projectile/hydrosphere/apply_mode(index)
@@ -51,7 +51,7 @@
 		var/mob/living/L = owner
 		if(L.has_status_effect(/datum/status_effect/buff/tide5))
 			remove_all_tide_stacks(owner)
-			to_chat(L, span_notice("My tidal flow empowers the waterfall!"))
+			to_chat(L, span_notice("My tidal flow empowers the depth charge!"))
 			empowered = TRUE
 	var/list/turfs = telegraph_resolve_turfs(epicenter, telegraph_cardinal(owner.dir), get_offsets(empowered), TRUE)
 	for(var/turf/T in turfs)
@@ -65,6 +65,8 @@
 	var/range = empowered ? 2 : 1
 	for(var/i in -range to range)
 		offs += list(list(i, -1), list(i, 0), list(i, 1))
+		if(range > 1)
+			offs += list(list(i, -2), list(i, 2))
 	return offs
 
 /proc/waterfall_erupt(list/turfs, mob/living/caster, damage, aim_zone)
@@ -81,10 +83,10 @@
 				continue
 			if(L.anti_magic_check())
 				continue
-			if(L.guard_deflect_spell("Waterfall", TRUE, caster, punish_caster = FALSE))
+			if(L.guard_deflect_spell("Depth Charge", TRUE, caster, punish_caster = FALSE))
 				continue
 			if(istype(caster) && !QDELETED(caster))
-				if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Waterfall", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Depth Charge", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustBruteLoss(SPELL_DMG_VS(L, damage))

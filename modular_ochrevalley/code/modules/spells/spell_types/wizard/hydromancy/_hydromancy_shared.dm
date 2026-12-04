@@ -21,15 +21,18 @@
 		"Aero, a me discede!"
 	)
 	fixed_spells = list(
+		/datum/action/cooldown/spell/projectile/aqueous_barrage,
 		/datum/action/cooldown/spell/projectile/hydrosphere,
 		/datum/action/cooldown/spell/torrent,
 		/datum/action/cooldown/spell/aqueous_barrier,
 		/datum/action/cooldown/spell/projectile/waterbolt,
 	)
+	/*
 	choice_spells = list(
 		/datum/action/cooldown/spell/projectile/aqueous_barrage,
 		/datum/action/cooldown/spell/depth_charge,
 	)
+	*/
 	variants = list(
 		"mastery" = list(
 			VARIANT_ADDITIVE = /datum/action/cooldown/spell/tsunami,
