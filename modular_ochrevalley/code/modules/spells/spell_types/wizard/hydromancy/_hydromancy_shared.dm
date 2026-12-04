@@ -32,7 +32,7 @@
 	)
 	variants = list(
 		"mastery" = list(
-			VARIANT_ADDITIVE = /datum/action/cooldown/spell/cyclone,
+			VARIANT_ADDITIVE = /datum/action/cooldown/spell/tsunami,
 		),
 	)
 
