@@ -98,7 +98,7 @@
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "blue_laser"
 	speed = MAGE_PROJ_VERY_SLOW
-	damage = SPELL_DMG(90)
+	damage = SPELL_DMG(60)
 	damage_type = BRUTE
 	woundclass = BCLASS_BLUNT
 	nodamage = FALSE
@@ -112,6 +112,13 @@
 
 
 /obj/projectile/magic/hydrosphere/on_hit(atom/target, blocked)
+	if(istype(firer, /mob/living/carbon/human))
+		var/mob/living/carbon/human/caster = firer
+		if(caster.has_status_effect(/datum/status_effect/buff/tide5))
+			to_chat(caster, span_notice("My tidal flow empowers the hydrosphere!"))
+			remove_all_tide_stacks(caster)
+			aoe_radius += 1
+			damage *= 1.5
 	. = ..()
 	var/mob/living/M = ismob(target) ? target : null
 	if(M?.anti_magic_check())
@@ -131,11 +138,6 @@
 	if(aoe_radius > 0 && istype(firer, /mob/living/carbon/human))
 		var/mob/living/carbon/human/caster = firer
 		var/mob/living/direct_hit = M
-		if(caster.has_status_effect(/datum/status_effect/buff/tide5))
-			to_chat(caster, span_notice("My tidal flow empowers the hydrosphere!"))
-			remove_all_tide_stacks(caster)
-			aoe_radius += 1
-			damage *= 1.5
 		var/aoe_damage = round(damage * aoe_damage_ratio)
 		for(var/turf/T in range(aoe_radius, epicenter))
 			new /obj/effect/temp_visual/hydro_burst(T)
