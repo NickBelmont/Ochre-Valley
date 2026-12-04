@@ -117,17 +117,17 @@
 	hold_drain = 1
 	charge_slowdown = CHARGING_SLOWDOWN_SMALL
 	charge_sound = 'sound/magic/charging.ogg'
-	cooldown_time = 8 SECONDS
+	cooldown_time = 7 SECONDS
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 2
 	spell_impact_intensity = SPELL_IMPACT_HIGH
-	displayed_damage = SPELL_DMG(60)
+	displayed_damage = SPELL_DMG(30)
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
 	var/telegraph_delay = TELEGRAPH_SKILLSHOT
-	var/charge_damage = SPELL_DMG(60)
+	var/charge_damage = SPELL_DMG(30)
 	var/got_stack = FALSE //With how I did this, has to be an object variable to avoid more than 1 stack
 
 /datum/action/cooldown/spell/depth_charge/cast(atom/cast_on)
