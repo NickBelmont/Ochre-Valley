@@ -31,14 +31,14 @@
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 3
 	spell_impact_intensity = SPELL_IMPACT_MEDIUM
-	displayed_damage = SPELL_DMG(60)
+	displayed_damage = SPELL_DMG(50)
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
 	var/torrent_range = 5
 	var/torrent_delay = 1.5 SECONDS
-	var/torrent_damage = SPELL_DMG(60)
-	var/flood_damage = SPELL_DMG(60)
+	var/torrent_damage = SPELL_DMG(50)
+	var/flood_damage = SPELL_DMG(50)
 	var/push_dist = 1
 	var/torrent_iterations = 3
 	modes = list(
@@ -163,9 +163,9 @@
 		H.remove_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING)
 		return
 	if(mode == 1)
-		do_flood(get_flood_bands(empowered), get_turf(owner), locked_facing, owner, flood_damage, owner.zone_selected, (empowered ? 2 : 3))
+		do_flood(get_flood_bands(empowered), get_turf(owner), locked_facing, owner, flood_damage * (1 + (0.5 * empowered)), owner.zone_selected, (empowered ? 2 : 3))
 	else
-		do_torrent(offsets, get_turf(owner), locked_facing, owner, torrent_damage, owner.zone_selected, empowered)
+		do_torrent(offsets, get_turf(owner), locked_facing, owner, torrent_damage * (1 + (0.5 * empowered)), owner.zone_selected, empowered)
 	clear_cast_freeze(H)
 	REMOVE_TRAIT(H, TRAIT_SPELLBLOCK, LOCKDOWN_CAST) //We don't want you casting during the big aoes
 	if(charge_slowdown && !QDELETED(H))

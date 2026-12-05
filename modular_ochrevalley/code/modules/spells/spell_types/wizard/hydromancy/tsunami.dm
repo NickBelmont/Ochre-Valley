@@ -34,7 +34,7 @@
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z | SPELL_REQUIRES_NO_MOVE
 
 	var/push_dist = 1
-	var/tsunami_damage = SPELL_DMG(80)
+	var/tsunami_damage = SPELL_DMG(60)
 
 /datum/action/cooldown/spell/tsunami/cast(atom/cast_on)
 	. = ..()

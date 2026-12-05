@@ -26,7 +26,7 @@
 	charge_sound = 'sound/magic/charging.ogg'
 	cooldown_time = SPELL_COOLDOWN_BIG_WHOOPER
 
-	var/waterfall_damage = SPELL_DMG(60)
+	var/waterfall_damage = SPELL_DMG(50)
 	var/waterfall_delay = 1.5 SECONDS
 	modes = list(
 		list("name" = "Hydrosphere", "tag" = "BALL", "invocation" = "Sphaera Aqua!"),
@@ -57,7 +57,7 @@
 	for(var/turf/T in turfs)
 		new /obj/effect/temp_visual/telegraph/pillar/fadein(T, waterfall_delay)
 	playsound(epicenter, 'sound/magic/charging.ogg', 80, TRUE)
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(waterfall_erupt), turfs, owner, waterfall_damage, owner.zone_selected), waterfall_delay)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(waterfall_erupt), turfs, owner, waterfall_damage * (1 + (0.5 * empowered)), owner.zone_selected), waterfall_delay)
 	return TRUE
 
 /datum/action/cooldown/spell/projectile/hydrosphere/proc/get_offsets(empowered)
