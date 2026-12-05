@@ -46,9 +46,9 @@
 		list("name" = "Torrent", "tag" = "TRNT", "invocation" = "Torrens Aquae!"),
 	)
 
-/datum/action/cooldown/spell/torrent/apply_mode(index)
+/datum/action/cooldown/spell/torrent/apply_mode()
 	..()
-	var/list/mode = modes[index]
+	var/list/mode = modes[current_mode]
 	invocations = list(mode["invocation"])
 
 /datum/action/cooldown/spell/torrent/cast(atom/cast_on)

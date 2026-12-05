@@ -33,9 +33,9 @@
 		list("name" = "Depth Charge", "tag" = "CHRG", "ground" = TRUE, "invocation" = "Cataracta!"),
 	)
 
-/datum/action/cooldown/spell/projectile/hydrosphere/apply_mode(index)
+/datum/action/cooldown/spell/projectile/hydrosphere/apply_mode()
 	..()
-	var/list/mode = modes[index]
+	var/list/mode = modes[current_mode]
 	invocations = list(mode["invocation"])
 	build_all_button_icons()
 	update_mode_maptext(mode["tag"])
