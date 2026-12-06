@@ -46,7 +46,7 @@
 /datum/action/cooldown/spell/tsunami/proc/windup_tsunami(mob/living/H, atom/cast_on)
 	var/list/indicator = list()
 	var/turf/last_turf
-	var/list/offsets = get_tsunami_offsets(empowered)
+	var/list/offsets = get_tsunami_offsets()
 	var/locked_facing = telegraph_cardinal(H.dir)
 	if(charge_slowdown)
 		H.add_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING, TRUE, 100, override = TRUE, multiplicative_slowdown = charge_slowdown)
