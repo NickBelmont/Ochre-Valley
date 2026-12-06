@@ -41,14 +41,9 @@
 	var/mob/living/carbon/human/H = owner
 	if(!istype(H) || !get_turf(H))
 		return FALSE
-	var/empowered = FALSE
-	if(H.has_status_effect(/datum/status_effect/buff/tide5))
-		to_chat(H, span_notice("My tidal flow empowers the Tsunami!"))
-		empowered = TRUE
-		remove_all_tide_stacks(H)
-	INVOKE_ASYNC(src, PROC_REF(windup_tsunami), owner, target, empowered)
+	INVOKE_ASYNC(src, PROC_REF(windup_tsunami), owner, target)
 
-/datum/action/cooldown/spell/tsunami/proc/windup_tsunami(mob/living/H, atom/cast_on, empowered)
+/datum/action/cooldown/spell/tsunami/proc/windup_tsunami(mob/living/H, atom/cast_on)
 	var/list/indicator = list()
 	var/turf/last_turf
 	var/list/offsets = get_tsunami_offsets(empowered)
@@ -73,7 +68,7 @@
 		REMOVE_TRAIT(H, TRAIT_SPELLBLOCK, LOCKDOWN_CAST)
 		H.remove_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING)
 		return
-	do_tsunami(get_tsunami_bands(empowered), get_turf(owner), locked_facing, owner, tsunami_damage * (1 + (empowered * 0.25)), owner.zone_selected, (empowered ? 2 : 3))
+	do_tsunami(get_tsunami_bands(), get_turf(owner), locked_facing, owner, tsunami_damage , owner.zone_selected, 3)
 	clear_cast_freeze(H)
 	REMOVE_TRAIT(H, TRAIT_SPELLBLOCK, LOCKDOWN_CAST) //We don't want you casting during the big aoes
 	if(charge_slowdown && !QDELETED(H))
@@ -109,15 +104,15 @@
 				L.safe_throw_at(get_ranged_target_turf(L, push_dir, push_dist), push_dist + 1, 1, caster, force = MOVE_FORCE_STRONG) //+1 So that we can toss diagonally
 		sleep(delay)
 
-/datum/action/cooldown/spell/tsunami/proc/get_tsunami_bands(empowered)
+/datum/action/cooldown/spell/tsunami/proc/get_tsunami_bands()
 	var/list/bands = list()
-	for(var/i in 1 to (empowered ? 7 : 5))
+	for(var/i in 1 to 7)
 		bands += list(list(list(-2, i), list(-1, i),list(0, i), list(1, i), list(2, i)))
 	return bands
 
-/datum/action/cooldown/spell/tsunami/proc/get_tsunami_offsets(empowered)
+/datum/action/cooldown/spell/tsunami/proc/get_tsunami_offsets()
 	var/list/offs = list()
-	for(var/i in 1 to (empowered ? 7 : 5))
+	for(var/i in 1 to 7)
 		offs += list(list(-2, i), list(-1, i),list(0, i), list(1, i), list(2, i))
 	return offs
 #undef LOCKDOWN_CAST
