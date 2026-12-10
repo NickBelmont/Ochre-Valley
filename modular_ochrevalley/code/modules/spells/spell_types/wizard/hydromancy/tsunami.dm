@@ -68,7 +68,7 @@
 		REMOVE_TRAIT(H, TRAIT_SPELLBLOCK, LOCKDOWN_CAST)
 		H.remove_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING)
 		return
-	do_tsunami(get_tsunami_bands(), get_turf(owner), locked_facing, owner, tsunami_damage , owner.zone_selected, 3)
+	do_tsunami(get_tsunami_bands(), get_turf(owner), locked_facing, owner, tsunami_damage , owner.zone_selected, 2)
 	clear_cast_freeze(H)
 	REMOVE_TRAIT(H, TRAIT_SPELLBLOCK, LOCKDOWN_CAST) //We don't want you casting during the big aoes
 	if(charge_slowdown && !QDELETED(H))

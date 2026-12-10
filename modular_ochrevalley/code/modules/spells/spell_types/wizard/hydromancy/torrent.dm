@@ -115,7 +115,7 @@
 					if(L.guard_deflect_spell((empowered ? "Geyser" : "Torrent"), TRUE, caster, punish_caster = FALSE)) //Punish the initial hit, not any riders
 						continue
 					if(istype(caster) && !QDELETED(caster))
-						if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_STAB, spell_name = (empowered ? "Geyser" : "Torrent"), damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+						if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = (empowered ? "Geyser" : "Torrent"), damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 							continue
 					else
 						L.adjustBruteLoss(SPELL_DMG_VS(L, damage))
@@ -163,7 +163,7 @@
 		H.remove_movespeed_modifier(MOVESPEED_ID_SPELL_CASTING)
 		return
 	if(mode == 1)
-		do_flood(get_flood_bands(empowered), get_turf(owner), locked_facing, owner, flood_damage * (1 + (0.5 * empowered)), owner.zone_selected, (empowered ? 2 : 3))
+		do_flood(get_flood_bands(empowered), get_turf(owner), locked_facing, owner, flood_damage * (1 + (0.5 * empowered)), owner.zone_selected, (empowered ? 1 : 2))
 	else
 		do_torrent(offsets, get_turf(owner), locked_facing, owner, torrent_damage * (1 + (0.5 * empowered)), owner.zone_selected, empowered)
 	clear_cast_freeze(H)
