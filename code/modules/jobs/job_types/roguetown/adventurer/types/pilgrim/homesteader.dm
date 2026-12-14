@@ -66,7 +66,8 @@
 		/datum/skill/labor/mining = SKILL_LEVEL_NOVICE
 	)
 	maximum_possible_slots = 20 // Should not fill, just a hack to make it shows what types of towners are in round
-	var/list/custom_title_options = list(
+	//OV Edit: All classes can now have custom titles!
+	custom_title_options = list(
 		"Artisan",
 		"Artisana",
 		"Craftswoman",
@@ -100,6 +101,7 @@
 		"Woodswoman",
 		"Chirurgeon"
 	)
+	//OV Edit
 
 /datum/outfit/job/roguetown/homesteader/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -167,7 +169,7 @@
 		H.mind.special_items["Pan for Frying"] = /obj/item/cooking/pan
 
 		H.adaptive_name_title = "Homesteader"
-		add_verb(H, /datum/advclass/homesteader/proc/choose_homesteader_title)
+		add_verb(H, /datum/advclass/homesteader/choose_job_title)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_CLASS, H)
 
@@ -188,7 +190,7 @@
 			skill_titles += title
 	return sortList(skill_titles)
 
-/datum/advclass/homesteader/proc/choose_title(mob/living/carbon/human/H)
+/datum/advclass/homesteader/choose_title(mob/living/carbon/human/H) //OV Edit: This is now a child of the base advclass proc
 	if(!H?.client)
 		return FALSE
 	var/list/title_modes = list("Homesteader", "Single Skill Title", "Adaptive Skill Titles")
@@ -222,18 +224,15 @@
 			H.update_adaptive_name()
 	to_chat(H, span_notice("I will be known as [H.advjob]."))
 	return TRUE
-
-/datum/advclass/homesteader/proc/choose_homesteader_title()
-	set name = "Choose Homesteader Title"
-	set category = "IC"
-
+//OV Edit: Make this work with our new system
+/datum/advclass/homesteader/choose_job_title()
 	if(!ishuman(usr))
 		return
 	var/mob/living/carbon/human/H = usr
 	if(!istype(H.mind?.picked_advclass, /datum/advclass/homesteader))
 		to_chat(H, span_warning("I am not a homesteader."))
-		remove_verb(H, /datum/advclass/homesteader/proc/choose_homesteader_title)
 		return
+	//OV Edit End
 	if(world.time < H.next_homesteader_title_change)
 		to_chat(H, span_warning("I must wait [round((H.next_homesteader_title_change - world.time)/600, 1)] minutes before changing my title again."))
 		return

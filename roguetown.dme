@@ -3942,6 +3942,7 @@
 #include "modular\Neu_Food\code\others\honey.dm"
 #include "modular\Neu_Food\code\others\preserved_meat.dm"
 #include "modular\Neu_Food\code\others\sweet.dm"
+#include "modular_ochrevalley\code\modules\jobs\job_types\roguetown\adventurer\advclass.dm"
 #include "modular_deserttown\desertfloor.dm"
 #include "modular_deserttown\desertstuff.dm"
 #include "modular\Neu_Food\code\raw\raw_corn.dm"
